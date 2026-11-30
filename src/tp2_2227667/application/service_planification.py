@@ -108,3 +108,14 @@ class ServicePlanification:
         raise DonneesInvalidesError(
             "Aucune mission ne correspond à cet identifiant."
         )
+
+    def chercher_mission(self, identifiant: int) -> MissionTransport:
+        """Recherche une mission par son identifiant."""
+
+        for mission in self.missions:
+            if mission.identifiant == identifiant:
+                return mission
+
+        raise DonneesInvalidesError(
+            "Aucune mission ne correspond à cet identifiant."
+        )
