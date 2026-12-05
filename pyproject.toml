@@ -3,5 +3,6 @@ name = "tp2-2227667"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "pyside6>=6.12.1",
     "pytest>=9.2.0",
 ]
