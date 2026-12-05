@@ -2,10 +2,13 @@ from PySide6.QtWidgets import (
     QApplication,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QVBoxLayout,
     QWidget,
 )
+
+from tp2_2227667.application.service_planification import ServicePlanification
 
 
 class FenetrePrincipale(QMainWindow):
@@ -13,6 +16,8 @@ class FenetrePrincipale(QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
+
+        self.service_planification = ServicePlanification()
 
         self.setWindowTitle("TranspoGest")
         self.resize(600, 400)
@@ -30,8 +35,16 @@ class FenetrePrincipale(QMainWindow):
         self.setCentralWidget(contenu)
 
     def afficher_missions(self) -> None:
-        """Affiche un message quand le bouton est cliqué."""
-        print("La liste des missions sera affichée ici.")
+        """Affiche les missions planifiées."""
+        if not self.service_planification.missions:
+            message = "Aucune mission planifiée pour le moment."
+        else:
+            message = "\n".join(
+                f"Mission {mission.identifiant} : {mission.statut.value}"
+                for mission in self.service_planification.missions
+            )
+
+        QMessageBox.information(self, "Liste des missions", message)
 
 
 def main() -> None:
