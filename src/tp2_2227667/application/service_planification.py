@@ -96,19 +96,6 @@ class ServicePlanification:
         self.missions.append(mission)
 
         return mission
-
-
-    def chercher_mission(self, identifiant: int) -> MissionTransport:
-        """Recherche une mission à partir de son identifiant."""
-
-        for mission in self.missions:
-            if mission.identifiant == identifiant:
-                return mission
-
-        raise DonneesInvalidesError(
-            "Aucune mission ne correspond à cet identifiant."
-        )
-
     def chercher_mission(self, identifiant: int) -> MissionTransport:
         """Recherche une mission par son identifiant."""
 

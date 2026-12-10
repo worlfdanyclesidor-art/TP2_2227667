@@ -7,36 +7,36 @@ Application de bureau pour planifier le transport de marchandises. Elle permettr
 - Gérer les chauffeurs et les camions.
 - Créer des commandes de transport avec les adresses de départ et d’arrivée.
 - Ajouter des marchandises et leurs quantités à une commande.
-- Planifier une mission avec un chauffeur et un camion.
-- Vérifier la disponibilité du chauffeur et du camion pendant la période prévue.
 - Suivre l’état des commandes et des missions.
 
 ## Fonctionnalités déjà réalisées
 
 - Ouvrir une fenêtre PySide6 pour TranspoGest.
-- Ajouter une mission de démonstration.
+- Planifier une mission de démonstration avec le service de planification.
 - Afficher les missions planifiées.
 - Vérifier la disponibilité du chauffeur et du camion.
 - Tester quelques règles de planification avec pytest.
 
-## Architecture prévue
+## Architecture du projet
 
 - `domain` : contient les classes métier et les règles de gestion.
-- `application` : coordonne les opérations de planification.
-- `infrastructure` : gérera la sauvegarde des données.
-- `presentation` : contiendra l’interface graphique.
-- `domain/mixins` : contiendra les comportements partagés, comme le suivi des dates.
+- `application` : contient le service qui coordonne la planification.
+- `infrastructure` : réservé à la sauvegarde des données, pas encore réalisée.
+- `main.py` : contient la fenêtre PySide6 et la gestion des clics.
+- `domain/mixins` : dossier prévu pour les comportements partagés; aucun mixin n’est utilisé actuellement.
 
 ## Installation et lancement
 
-Le projet utilise Python et `uv`.
+Le projet utilise Python et `uv`. Dans PowerShell, ouvrir le terminal à la racine du projet, puis exécuter :
 
-```bash
+```powershell
 uv sync
+$env:PYTHONPATH = "src"
 uv run python main.py
+```
 
 Pour exécuter les tests :
 
-```bash
-uv run pytest
+```powershell
+uv run python -m pytest
 ```

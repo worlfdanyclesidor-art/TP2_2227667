@@ -6,3 +6,6 @@ dependencies = [
     "pyside6>=6.12.1",
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
